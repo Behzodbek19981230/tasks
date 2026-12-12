@@ -1,18 +1,28 @@
-name:Backend CI/CD
+name: Backend CI
+
 on:
   push:
     branches:
       - main
 
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v3
-      - name: Uses Node js 
-        uses: actions/setup-node@v3
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Install qilish
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: backend
         run: npm install
-        working-directory: ./backend  
+
+      - name: Run tests
+        working-directory: backend
+        run: npm run test
